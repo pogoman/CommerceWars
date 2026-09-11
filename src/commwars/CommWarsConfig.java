@@ -90,7 +90,10 @@ public class CommWarsConfig {
 	public static float strikeBaseDifficulty()  { return f("commwars_strikeBaseDifficulty"); }
 	public static float strikeEscalationMult()  { return f("commwars_strikeEscalationMult"); }
 	public static float overmatch()             { return f("commwars_overmatch"); }
-	public static float strengthPerDifficulty() { return f("commwars_strengthPerDifficulty"); }
+	// NOTE: commwars_strengthPerDifficulty is retired - the strength-to-points
+	// conversion is derived from what a strike actually fields (see
+	// EnforcementStrike.strengthPerPoint); a hand-set value here mispriced
+	// the gate. Never reuse the key.
 	// NOTE: fresh keys (not the old capacityMult/gateRatio) so stale values
 	// saved by LunaLib under the old names cannot silently resurrect the old
 	// fraction-of-strength behavior

@@ -65,13 +65,14 @@
 	# (patrols + station strength) PLUS the player's own fleet - the player
 	# defends in person, and playerFleetWeight is how heavily their fleet
 	# counts (above 1: a player-piloted fleet punches above its paper
-	# strength). The sum x overmatch converts to difficulty via
-	# strengthPerDifficulty. The only cap is the faction's (or coalition's
-	# pooled) real military-industrial capability (score x fieldableFraction)
+	# strength). The sum x overmatch converts to difficulty points at what a
+	# point actually buys - vanilla's own estimate of a full-size fleet's
+	# strength over the 14-22 points one costs. The only cap is the
+	# faction's (or coalition's pooled) real military-industrial capability
+	# (score x fieldableFraction)
 	# - no magic fleets, but nothing held back either: if they can field it,
 	# they send it
 	"commwars_overmatch": 1.25,
-	"commwars_strengthPerDifficulty": 12,
 	"commwars_playerFleetWeight": 1.5,
 	"commwars_fieldableFraction": 1.0,
 	"commwars_strikeResetProgress": 300,

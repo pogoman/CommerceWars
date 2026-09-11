@@ -1,99 +1,50 @@
 [center][size=20pt][b]Commerce Wars[/b][/size]
-[i]v0.3.0 - late-game market and military pressure - for Starsector 0.98a[/i][/center]
-
-[hr]
-
-Success paints a target. You out-produce the Persean League on heavy machinery, undercut Sindria's fuel monopoly, flood the Church's food markets - and your intel screen fills with grievances. First diplomatic notes. Then ultimatums. Then enforcement fleets.
-
-[b]Commerce Wars[/b] is a standalone, vanilla-only mod that gives the sector's factions a reason to push back against a dominant player polity - economically motivated, militarily grounded, and generic: any faction whose export business you muscle in on develops a grievance. Your military buildup draws the same attention.
+[i]v0.3.1 - late-game market and military pressure - for Starsector 0.98a[/i][/center]
 
 [hr]
 
 [size=14pt][b]Download[/b][/size]
 
-[url=https://github.com/pogoman/CommerceWars/releases/download/v0.3.0/CommerceWars-0.3.0.zip]CommerceWars-0.3.0.zip[/url]
+[url=https://github.com/pogoman/CommerceWars/releases/download/v0.3.1/CommerceWars-0.3.1.zip]CommerceWars-0.3.1.zip[/url]
 
 Extract into your Starsector [tt]mods/[/tt] folder and enable it in the launcher. Safe to add to an existing save. LunaLib optional (full in-game config menu).
 
-[hr]
-
-[size=14pt][b]How grievances work[/b][/size]
-Every week the mod recomputes sector export market shares - the same numbers you see on the commodity info screens. A faction develops a grievance over a commodity when it is a significant producer and your share rivals theirs. Each aggrieved faction gets a colony-crisis-style intel screen: a resentment bar from 0 to 600, with a diplomatic warning at 200, a formal ultimatum at 400, and enforcement fleets at 600. Per-commodity monthly factors show exactly why they are angry.
-
-Compliance detection is automatic. The demand is "get your share down" - how is your business. Downgrade the industry, demolish it, lose the share to a rival, or bomb your own customer base; the vanilla economy recomputes and the dispute cools on its own.
-
-[img]https://raw.githubusercontent.com/pogoman/CommerceWars/main/Picture3.png[/img]
-
-Your options at the ultimatum:
-[list]
-[li][b]Comply[/b] - lose the contested share, the grievance decays away[/li]
-[li][b]Settle[/b] - one-off payments buy down accumulated resentment, priced off your contested export income (a coalition must be paid as a bloc)[/li]
-[li][b]Commission[/b] - a military grievance is laid to rest while your arsenal flies their flag (resigning is not forgotten)[/li]
-[li][b]Defy[/b] - fight what comes[/li]
-[/list]
+[b]v0.3.1[/b] - fixes factions wrongly declaring themselves too weak to press demands: the strength gate priced a strike point at less than half the force it actually buys, so a major faction could stand down against an undefended colony because of your fleet alone. The conversion is now derived from what their strikes really field; the Strength per Difficulty setting is gone.
 
 [hr]
 
-[size=14pt][b]Enforcement - grounded, adaptive, multi-front[/b][/size]
-
-Strike fleets are sized to overmatch your actual defenses - [i]including your own fleet[/i], because they know you will defend in person - and bounded only by the faction's real military-industrial capacity: bases, stations, war industry. No magic fleets, but nothing held back either: if they can field it, they send it, and if they cannot field enough they do not come at all. Disrupting their war industry genuinely shrinks what they can send at you.
-
-[img]https://raw.githubusercontent.com/pogoman/CommerceWars/main/Picture4.png[/img]
-[list]
-[li][b]Adaptive payloads[/b]: each fleet decides in real time. Standing defenses too strong to storm? Shell them open first. Then disrupt the industries behind the grievance, one landing at a time - falling back to bombardment or stockpile raids when nothing worth raiding remains. Every raid intel carries a fleet-by-fleet operations report.[/li]
-[li][b]Coalitions strike on multiple fronts[/b]: factions too weak to press demands alone pool behind a leader. Their joint strike launches one raid per member, under its own flag, against the colony that most offends [i]its own[/i] grievance - and arrivals are synchronized, so you cannot repel them piecemeal with one fleet and a repair dock.[/li]
-[li][b]Sabotage window[/b]: every strike opens with a planning phase at its staging market. Knock out that market's military base or high command in time and the contingent aborts outright.[/li]
-[li][b]Item heists[/b]: at high escalation an oversized contingent storms the vault for an installed nanoforge or synchrotron while its partners raid diversionary fronts. Lifting an asset takes an overwhelming ground advantage - and stolen items are installed on their own markets, where a raid of yours can take them back.[/li]
-[li][b]Ground truth[/b]: raiders only take or disrupt what they can actually reach - the same raid-strength-vs-defender-strength math the player's own raids face, planetary shield and garrison marines included.[/li]
-[/list]
-
-[hr]
-
-[size=14pt][b]The strength gate - and earned silence[/b][/size]
-
-The rules are simple. A faction that can field enough force to crack the colony it would strike - your own fleet included - presses its demands solo. One that cannot pools only with allies who also cannot, behind a single leader; the pooled strength is what makes the ultimatum credible. Too weak even pooled: resentment simmers below the ultimatum line until the balance of power shifts.
-
-Fieldable force is functional military infrastructure only: patrol commands, bases, high commands, battlestations, war industry. A sprawl of garrisonless trade ports projects no force. Break a coalition: defeat their joint strike and partners can wash their hands of the alliance, demoralized out of coalition politics with their own resentment vented. Outgrow every plausible coalition and the demands simply stop. Earned silence.
-
-[hr]
-
-[size=14pt][b]Counterplay ladder[/b][/size]
+[size=14pt][b]Features[/b][/size]
 
 [list]
-[li]Defeat the strike fleets (their bar resets - but each defeat escalates the next attempt)[/li]
-[li]Abort strikes at the source during the planning window[/li]
-[li]Tac-bomb their competing production or their war industry[/li]
-[li]Settle, comply, or take a commission[/li]
-[li]Sat-bomb the competitor into the ground - at vanilla atrocity prices, and the victim's grievance becomes a permanent [b]vendetta[/b]: no settlements, no truces, saturation bombardment in return, ending only when one side has no worlds left[/li]
+[li]Factions push back when you dominate their export markets or the sector military balance. Any faction whose export business you muscle in on develops a grievance.[/li]
+[li]Market shares are recomputed weekly from the same export numbers on the commodity info screens; a faction gets a grievance when it is a significant producer and your share rivals theirs.[/li]
+[li]Each aggrieved faction gets a colony-crisis-style intel screen with a 0-600 resentment bar: diplomatic warning at 200, formal ultimatum at 400, enforcement fleets at 600.[/li]
+[li]Compliance is automatic - reduce your contested share any way you like (downgrade, demolish, lose it to a rival, or bomb the customer) and the dispute cools on its own.[/li]
+[li]Ultimatum options: Comply (lose the share), Settle (pay down resentment), Commission (fly their flag), or Defy.[/li]
+[li]Enforcement fleets are sized to overmatch your actual defenses, your own fleet included, bounded only by the faction's real military-industrial capacity. Disrupting their war industry shrinks what they can send.[/li]
+[li]Adaptive strikes: fleets shell open strong defenses, then disrupt the grievance industries one landing at a time, falling back to bombardment or stockpile raids. Every raid posts a fleet-by-fleet operations report.[/li]
+[li]Coalitions: factions too weak to press demands alone pool behind a leader and strike multiple fronts with synchronized arrivals.[/li]
+[li]Sabotage window: knock out a strike's staging military base or high command during its planning phase to abort the contingent.[/li]
+[li]Item heists: at high escalation a contingent storms the vault for an installed nanoforge or synchrotron; stolen items install on their markets and can be raided back.[/li]
+[li]Ground truth: raiders take or disrupt only what they can actually reach, using the same raid-strength math the player faces (planetary shield and garrison marines included).[/li]
+[li]Strength gate: only a faction that can crack the target colony presses demands; outgrow every plausible coalition and the demands stop.[/li]
+[li]Counterplay ladder: defeat the strike fleets, abort at the source, tac-bomb their production or war industry, settle/comply/commission, or sat-bomb the competitor (which creates a permanent no-quarter vendetta).[/li]
+[li]Total War option (off by default): strips story-critical protection so any world can be destroyed and factions eliminated.[/li]
+[li]For Starsector 0.98a. LunaLib optional. Vanilla-only, no hard dependencies. Safe to add to an existing save; removing mid-save is not supported. Defers to vanilla colony crises.[/li]
 [/list]
 
-Your own raids and bombardments against an aggrieved faction spike its resentment instantly - and a big enough spike triggers enforcement on the spot.
-
-[b]Total War[/b] (config, off by default): strips story-critical protection from every market. Any world can be bombed down and destroyed; factions can be entirely eliminated. Questlines anchored on destroyed worlds will strand - you were warned.
-
-[hr]
-
-[size=14pt][b]Compatibility and config[/b][/size]
-
-[list]
-[li]Vanilla API only; no hard dependencies. LunaLib optional for the in-game config menu (detection thresholds, accrual rates, strike scaling, coalition behavior, vendetta, Total War, debug tools).[/li]
-[li]Safe to add to an existing save. Removing mid-save is not supported.[/li]
-[li]Defers to vanilla colony crises: a faction whose vanilla crisis is active speaks through that instead of double-dipping.[/li]
-[/list]
-
-Source: [url=https://github.com/pogoman/CommerceWars]github.com/pogoman/CommerceWars[/url]
-
+[center][img width=400]https://raw.githubusercontent.com/pogoman/CommerceWars/main/Picture3.png[/img] [img width=400]https://raw.githubusercontent.com/pogoman/CommerceWars/main/Picture4.png[/img][/center]
 
 [hr]
 [center][size=14pt][b]Recommended mod collection for ultimate late game experience[/b][/size][/center]
-[center][i]Standalone, vanilla-only, safe to add mid-save — designed to stack.[/i][/center]
+[center][i]Standalone, safe to add mid-save, can be run together or separately.[/i][/center]
 
 [list]
-[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35955]Threat Incursion[/url][/b] (v0.2.0) — the swarm colonizes the sector and raids the core worlds. Disrupt their supplies chains and steal their fabrication cores.
-[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35957]Commerce Wars[/url][/b] (v0.3.0) — dominate a faction's markets or the military balance and they push back: ultimatums, tribute, enforcement fleets.
-[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35956]Piracy Reworked[/url][/b] (v0.1.0) — the underworld runs on your money: black-market trade funds a self-sustaining pirate war economy.
-[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35940]Remnant Retribution[/url][/b] (v0.3.1) — a late-game colony crisis: prosper too hard and the Remnant come to collect.
-[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35939]Useful Planetary Shield[/url][/b] (v0.1.2) — planetary shields finally do something: they absorb orbital bombardment.
+[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35955]Threat Incursion[/url][/b] — the threat colonizes the sector and invades the core worlds. Disrupt their supply chains and besiege the entrenched hives into decline.
+[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35957]Commerce Wars[/url][/b] — dominate a faction's markets or the military balance and they push back: ultimatums, tribute, enforcement fleets.
+[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35956]Piracy Reworked[/url][/b] — the underworld runs on your money: black-market trade funds a self-sustaining pirate war economy.
+[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35940]Remnant Retribution[/url][/b] — a late-game colony crisis.
+[*][b][url=https://fractalsoftworks.com/forum/index.php?topic=35939]Useful Planetary Shield[/url][/b] — planetary shields finally do something: they absorb orbital bombardment.
 [/list]
 
 [size=10pt][i]Disclaimer: This post and these mods were written using Claude's Fable AI model. Design and testing by pogoman.[/i][/size]

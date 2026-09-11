@@ -14,7 +14,8 @@ import com.fs.starfarer.api.util.Misc;
  * "magic up" fleets its economy could never sustain, and disrupting (or
  * destroying) that infrastructure genuinely reduces what it can send.
  *
- * Units are enforcement-difficulty points (10 = roughly one full-size fleet).
+ * Units are enforcement-difficulty points (a full-size fleet costs 14-22, see
+ * EnforcementStrike.POINTS_PER_FLEET).
  * Also the foundation for the later strength-gate / coalition work: the same
  * score, computed for the player, decides who dares to make demands.
  */

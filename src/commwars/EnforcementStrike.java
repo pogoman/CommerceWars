@@ -18,6 +18,7 @@ import com.fs.starfarer.api.impl.campaign.command.WarSimScript;
 import com.fs.starfarer.api.campaign.econ.MarketAPI;
 import com.fs.starfarer.api.campaign.econ.MutableCommodityQuantity;
 import com.fs.starfarer.api.impl.campaign.intel.group.FGRaidAction.FGRaidType;
+import com.fs.starfarer.api.impl.campaign.intel.group.FleetGroupIntel;
 import com.fs.starfarer.api.impl.campaign.intel.group.GenericRaidFGI;
 import com.fs.starfarer.api.impl.campaign.intel.group.GenericRaidFGI.GenericRaidParams;
 import com.fs.starfarer.api.impl.campaign.missions.FleetCreatorMission.FleetStyle;
@@ -243,16 +244,44 @@ public class EnforcementStrike {
 
 
 	/**
-	 * Strength (in strike-difficulty points) it takes to reliably crack a
-	 * player market: the defense fleets and battlestation actually in its
-	 * system, PLUS the player's own fleet. The player defends their worlds in
-	 * person - a strike sized against static defenses alone arrives
-	 * underpowered every time. WarSimScript deliberately excludes the player
-	 * fleet from faction strength, so it is added here explicitly, weighted by
-	 * playerFleetWeight (a player-piloted fleet punches above its paper
-	 * strength).
+	 * Points one full-size fleet costs in {@link #buildFleetSizes}: the first
+	 * contingent is FIRST_FLEET_POINTS, every further one MIN_FLEET_POINTS plus
+	 * up to FLEET_POINTS_SPREAD - 1, so POINTS_PER_FLEET is the mean. Anything
+	 * at or above 10 is vanilla's largest standard fleet (FleetCreatorMission
+	 * clamps difficulty there), so spending more per fleet buys fewer, not
+	 * bigger, fleets.
 	 */
-	public static float neededAgainst(MarketAPI target) {
+	public static final int FIRST_FLEET_POINTS = 16;
+	public static final int MIN_FLEET_POINTS = 14;
+	public static final int FLEET_POINTS_SPREAD = 9;
+	public static final float POINTS_PER_FLEET = MIN_FLEET_POINTS + (FLEET_POINTS_SPREAD - 1) / 2f;
+
+	/**
+	 * Effective strength one strike-difficulty point actually buys this
+	 * faction: vanilla's own estimate of a full-size (difficulty-10) fleet's
+	 * strength - ~500 for the core factions, ~350 for pirate-behavior ones -
+	 * over the points buildFleetSizes spends on one. Derived, not tuned, so
+	 * the gate prices a point at exactly what the strike fields for it: a
+	 * hand-set conversion here once undervalued a point 2-3x and had the
+	 * Diktat "lacking the strength" against a mid-sized player fleet it could
+	 * have outweighed three times over.
+	 */
+	public static float strengthPerPoint(FactionAPI faction) {
+		float fleetStr = FleetGroupIntel.getApproximateStrengthForTotalDifficultyPoints(
+				faction != null ? faction.getId() : null, 10);
+		return fleetStr / POINTS_PER_FLEET;
+	}
+
+	/**
+	 * Effective strength standing between a strike and a player market: the
+	 * defense fleets and battlestation actually in its system, PLUS the
+	 * player's own fleet. The player defends their worlds in person - a
+	 * strike sized against static defenses alone arrives underpowered every
+	 * time. WarSimScript deliberately excludes the player fleet from faction
+	 * strength, so it is added here explicitly, weighted by playerFleetWeight
+	 * (a player-piloted fleet punches above its paper strength).
+	 */
+	public static float jobStrength(MarketAPI target) {
 		FactionAPI player = Global.getSector().getPlayerFaction();
 		float targetStr = WarSimScript.getFactionStrength(player, target.getStarSystem())
 				+ WarSimScript.getStationStrength(player, target.getStarSystem(),
@@ -262,8 +291,16 @@ public class EnforcementStrike {
 			targetStr += playerFleet.getEffectiveStrength()
 					* CommWarsConfig.playerFleetWeight();
 		}
-		return targetStr / CommWarsConfig.strengthPerDifficulty()
-				* CommWarsConfig.overmatch();
+		return targetStr;
+	}
+
+	/**
+	 * Strength (in strike-difficulty points) it takes this faction to reliably
+	 * crack a player market: {@link #jobStrength} times overmatch, priced in
+	 * the points its own fleets cost.
+	 */
+	public static float neededAgainst(MarketAPI target, FactionAPI striker) {
+		return jobStrength(target) / strengthPerPoint(striker) * CommWarsConfig.overmatch();
 	}
 
 	/**
@@ -278,7 +315,7 @@ public class EnforcementStrike {
 				: intel.isMilitaryDominant() ? findMilitaryTarget()
 				: findTarget(intel.getCauseCommodityIds());
 		if (target == null) return 0f;
-		return neededAgainst(target);
+		return neededAgainst(target, intel.getFaction());
 	}
 
 	/** Largest market of the faction that can actually mount the strike. */
@@ -339,7 +376,7 @@ public class EnforcementStrike {
 		// --- grounded strength budget ---
 		// enough to ensure victory over the target's actual defenses AND the
 		// player's own fleet (they know who will be defending in person)...
-		float needed = neededAgainst(target);
+		float needed = neededAgainst(target, intel.getFaction());
 
 		// ...escalated by a history of defiance...
 		float desired = Math.max(CommWarsConfig.strikeBaseDifficulty(), needed)
@@ -374,7 +411,8 @@ public class EnforcementStrike {
 		if (difficulty < 15f) difficulty = 15f; // token force floor: they always send *something*
 
 		intel.setLastStrikeMath("needed " + (int) needed
-				+ " (defenses + player fleet)"
+				+ " (defenses + player fleet = " + (int) jobStrength(target) + " str @ "
+				+ (int) strengthPerPoint(intel.getFaction()) + " str/pt)"
 				+ " | desired " + (int) desired + " (escalation " + intel.getEscalation() + ")"
 				+ " | capacity " + (int) capacity
 				+ " | final " + (int) difficulty);
@@ -641,10 +679,11 @@ public class EnforcementStrike {
 	 * contingent, for the pre-arrival assessment.
 	 */
 	private static float buildFleetSizes(GenericRaidParams params, float budget, Random random) {
-		params.fleetSizes.add(16);
-		budget -= 16;
+		params.fleetSizes.add(FIRST_FLEET_POINTS);
+		budget -= FIRST_FLEET_POINTS;
 		while (budget > 0) {
-			int size = 14 + random.nextInt(9); // 14-22 fleet points each
+			// 14-22 points each - every one a full-size fleet (see POINTS_PER_FLEET)
+			int size = MIN_FLEET_POINTS + random.nextInt(FLEET_POINTS_SPREAD);
 			params.fleetSizes.add(size);
 			budget -= size;
 		}

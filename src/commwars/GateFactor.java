@@ -66,9 +66,10 @@ public class GateFactor extends BaseEventFactor {
 							g.getFactionId(), g.getCoalitionPartners());
 					float needed = EnforcementStrike.neededFor(g);
 					tooltip.addPara("DEBUG: fieldable %s + partners = pooled %s vs needed %s "
-							+ "(their target's defenses + your fleet x %s)", 10f, h,
+							+ "(their target's defenses + your fleet x %s, at %s str/pt)", 10f, h,
 							"" + (int) own, "" + (int) pooled, "" + (int) needed,
-							"" + CommWarsConfig.playerFleetWeight());
+							"" + CommWarsConfig.playerFleetWeight(),
+							"" + (int) EnforcementStrike.strengthPerPoint(g.getFaction()));
 				}
 			}
 		};

@@ -1844,11 +1844,12 @@ public class GrievanceEventIntel extends BaseEventIntel {
 		com.fs.starfarer.api.campaign.CampaignFleetAPI playerFleet =
 				Global.getSector().getPlayerFleet();
 		info.addPara("faction milScore: %s (fieldable %s) | player milScore: %s | "
-				+ "player fleetStr: %s", 3f, h,
+				+ "player fleetStr: %s | their str/pt: %s", 3f, h,
 				"" + (int) MilitaryScore.factionScore(getFaction()),
 				"" + (int) CoalitionCalc.fieldable(getFaction()),
 				"" + (int) MilitaryScore.playerScore(),
-				"" + (int) (playerFleet != null ? playerFleet.getEffectiveStrength() : 0f));
+				"" + (int) (playerFleet != null ? playerFleet.getEffectiveStrength() : 0f),
+				"" + (int) EnforcementStrike.strengthPerPoint(getFaction()));
 
 		info.addPara("gate: emboldened %s | pooled %s vs needed %s | partners: %s | "
 				+ "demoralized: %s", 3f, h,
