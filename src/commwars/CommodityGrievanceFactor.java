@@ -75,6 +75,26 @@ public class CommodityGrievanceFactor extends BaseEventFactor {
 		return "Export competition: " + getCommodityName();
 	}
 
+	/** Live {player, faction} export share percentages, or null if unreadable. */
+	protected int[] liveShares(BaseEventIntel intel) {
+		if (!(intel instanceof GrievanceEventIntel)) return null;
+		try {
+			com.fs.starfarer.api.campaign.FactionAPI faction = ((GrievanceEventIntel) intel).getFaction();
+			java.util.List<com.fs.starfarer.api.campaign.econ.MarketAPI> markets =
+					Misc.getFactionMarkets(faction, null);
+			if (markets.isEmpty()) return null;
+			com.fs.starfarer.api.campaign.econ.CommodityOnMarketAPI com =
+					markets.get(0).getCommodityData(commodityId);
+			if (com == null) return null;
+			com.fs.starfarer.api.campaign.econ.CommodityMarketDataAPI cmd = com.getCommodityMarketData();
+			return new int[] {
+					cmd.getMarketSharePercent(Global.getSector().getPlayerFaction()),
+					cmd.getMarketSharePercent(faction) };
+		} catch (Throwable t) {
+			return null;
+		}
+	}
+
 	@Override
 	public TooltipCreator getMainRowTooltip(final BaseEventIntel intel) {
 		return new BaseFactorTooltip() {
@@ -99,6 +119,17 @@ public class CommodityGrievanceFactor extends BaseEventFactor {
 						+ (plural ? "their" : "its") + " core markets. "
 						+ "Your sector export share is %s, against their %s.",
 						0f, h, cause.playerShare + "%", cause.factionShare + "%");
+				// the figures above are the snapshot from the last assessment
+				// tick; if the live market has moved since (a raid, a
+				// disruption, a new colony), say so rather than letting the
+				// player think the mod is lying about the numbers
+				int[] live = liveShares(intel);
+				if (live != null && (live[0] != cause.playerShare || live[1] != cause.factionShare)) {
+					tooltip.addPara("Assessed every %s days. Current figures: your share %s, theirs %s "
+							+ "- the grievance will be re-assessed on those at the next review.",
+							10f, h, "" + Math.round(Math.max(1f, CommWarsConfig.tickDays())),
+							live[0] + "%", live[1] + "%");
+				}
 				if (CommWarsConfig.debugMode()) {
 					tooltip.addPara("DEBUG: weight = weightMult %s x (playerShare %s / factionShare %s) "
 							+ "= %s (cap %s), clockMult %s, monthly %s",

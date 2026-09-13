@@ -54,7 +54,21 @@ public class StolenItemListener implements ColonyPlayerHostileActListener {
 	@Override
 	public void reportRaidToDisruptFinished(InteractionDialogAPI dialog, MarketAPI market,
 			TempData actionData, Industry industry) {
+		// vanilla's own rule: a raid with the transponder off (or one kept
+		// secret via story point) can't be pinned on the player - they only
+		// eat a minor standing penalty, not open hostilities. No proof, no
+		// grievance. Bombardments can't be concealed and always count.
+		if (isDeniable(actionData)) {
+			CommWarsConfig.log("Player raid on " + (market != null ? market.getName() : "?")
+					+ " was deniable (transponder off / secret) - no retaliation spike");
+			return;
+		}
 		reportRetaliation(market, CommWarsConfig.retalRaidSpike(), "raid");
+	}
+
+	protected boolean isDeniable(TempData actionData) {
+		if (actionData != null && actionData.secret) return true;
+		return !Global.getSector().getPlayerFleet().isTransponderOn();
 	}
 
 	@Override
